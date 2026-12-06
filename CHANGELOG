@@ -7,6 +7,8 @@
   - `chmod g+w <rsync>/RedHat/*/bind_dns/*/named/var/named`
   - `chown 25 <rsync>/RedHat/*/bind_dns/*/named/var/named/{data,slaves}`
   - `chmod g+w <rsync>/RedHat/*/bind_dns/*/named/var/named/{data,slaves}`
+- Use the release number from `build/rpm_metadata/release`, so RPM rebuilds
+  get a new release instead of replacing the published RPMs
 
 * Tue Oct 05 2021 Trevor Vaughan <tvaughan@onyxpoint.com> - 7.1.1-1
 - Add weak dependencies for EL8

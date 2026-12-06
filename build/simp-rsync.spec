@@ -17,6 +17,18 @@ if string.match(src_dir, '^%%') or (posix.stat(src_dir, 'type') ~= 'directory') 
     src_dir = './'
   end
 end
+
+-- Snag the RPM-specific items out of the 'build/rpm_metadata' directory
+package_release = '1'
+rel_file = (io.open(src_dir .. "/build/rpm_metadata/release", "r") or io.open(src_dir .. "/release", "r"))
+if rel_file then
+  for line in rel_file:lines() do
+    if not (line:match("^%s*#") or line:match("^%s*$")) then
+      package_release = line
+      break
+    end
+  end
+end
 }
 
 %global _binaries_in_noarch_packages_terminate_build 0
@@ -25,7 +37,7 @@ end
 Summary: SIMP rsync skeleton
 Name: simp-rsync-skeleton
 Version: 7.1.2
-Release: 1%{?dist}
+Release: %{lua: print(package_release)}%{?dist}
 License: Apache License, Version 2.0 and ISC
 Group: Applications/System
 Source: %{name}-%{version}-%{release}.tar.gz

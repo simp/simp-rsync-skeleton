@@ -36,7 +36,7 @@ end
 
 Summary: SIMP rsync skeleton
 Name: simp-rsync-skeleton
-Version: 7.1.2
+Version: 7.2.0
 Release: %{lua: print(package_release)}%{?dist}
 License: Apache License, Version 2.0 and ISC
 Group: Applications/System

@@ -6,6 +6,11 @@ Globals => Any shares that are not bound by OS specific issues
 
 No other directory structure is supported at this time
 
+<OperatingSystem> is the client's `os.name` fact. `AlmaLinux`, `OracleLinux`
+and `Rocky` are symlinks to `RedHat`, so those clients get the same content
+as RHEL. `simp environment new` adds a `CentOS` symlink as well. Replace a
+symlink with a directory to give that OS its own content.
+
 ## Updating The Shares
 
 Care must be taken with updating the rsync shares in a SIMP system.

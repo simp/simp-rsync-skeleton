@@ -1,3 +1,15 @@
+* Tue Dec 08 2026 Mike Riddle <mike@sicura.us> - 7.2.0-1
+- Add `RedHat/9` and `RedHat/10` trees, so EL9 and EL10 clients get a
+  `bind_dns` share. Their sample `named.conf` drops `query-source port 53`,
+  which bind 9.16 and later reject.
+- Add `AlmaLinux`, `OracleLinux` and `Rocky` symlinks to `RedHat`, so clients
+  of those distributions get the RHEL shares (`bind_dns`, `apache`, `dhcpd`,
+  `tftpboot`, `snmp`, `freeradius`). Existing environments are not changed;
+  to add the new content to one, copy `RedHat/9` and `RedHat/10` from
+  `/usr/share/simp/environment-skeleton/rsync`, restore the skeleton's
+  `.rsync.facl` there, and run `ln -s RedHat <name>` in the environment's
+  `rsync` directory for each distribution.
+
 * Thu Oct 22 2026 Steven Pritchard <steve@sicura.us> - 7.1.2-1
 - Make `bind_dns/default/named/var/named` writable by the `named` group, and
   make its `data` and `slaves` subdirectories owned by and writable by

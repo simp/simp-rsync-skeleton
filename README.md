@@ -26,6 +26,12 @@ resource will not be served to clients.
 When updating this repository, you **must** ensure that you update the
 ``.rsync.facl`` file appropriately!
 
+OS-specific content lives under ``rsync/<os.name>/``. ``AlmaLinux``,
+``OracleLinux`` and ``Rocky`` are symlinks to ``RedHat``, so clients of those
+distributions are served the RHEL content. ``simp environment new`` also adds
+a ``CentOS`` symlink; when creating an environment by hand, add it with
+``ln -s RedHat CentOS`` in the environment's ``rsync`` directory.
+
 ### Notes on Building
 
 This RPM requires ``simp-environment-selinux-policy`` which contains the
